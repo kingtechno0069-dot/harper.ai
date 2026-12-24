@@ -460,6 +460,17 @@ header.celestial-topbar{
   box-shadow:none!important;
 }
 
+
+/* DEFINITIVE CELESTIAL SKY — fixed to the approved reference palette */
+html,body{background:#090d20!important}
+body{background:linear-gradient(180deg,#090d20 0%,#17162e 55%,#090d20 100%)!important}
+body:before{background:url("./cloudscape.svg") center center/cover no-repeat!important;opacity:1!important;filter:none!important;transform:none!important;animation:sky-drift 70s ease-in-out infinite alternate!important}
+body:after{background:linear-gradient(180deg,rgba(7,10,28,.12),rgba(7,10,28,.38) 58%,rgba(7,10,28,.72))!important;transition:none!important}
+body.sky-thinking:after,body.sky-glow:after{background:linear-gradient(180deg,rgba(7,10,28,.12),rgba(7,10,28,.38) 58%,rgba(7,10,28,.72))!important}
+.hero-scene{background:transparent!important}
+.hero-scene:before{background:linear-gradient(180deg,rgba(9,13,32,.02),rgba(9,13,32,.04) 55%,rgba(9,13,32,.48))!important;filter:none!important;animation:none!important}
+.sun-core,.orbit,.orbit-two,.sky-grain{display:none!important}
+
 </style>
 </head>
 
