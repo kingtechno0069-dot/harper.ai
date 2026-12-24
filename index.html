@@ -471,6 +471,56 @@ body.sky-thinking:after,body.sky-glow:after{background:linear-gradient(180deg,rg
 .hero-scene:before{background:linear-gradient(180deg,rgba(9,13,32,.02),rgba(9,13,32,.04) 55%,rgba(9,13,32,.48))!important;filter:none!important;animation:none!important}
 .sun-core,.orbit,.orbit-two,.sky-grain{display:none!important}
 
+
+/* FULL-SCREEN ANGEL — one continuous scene behind the entire Harper interface */
+html,body{min-height:100%;background:#090d20!important}
+body{overflow-x:hidden}
+.celestial-feed{position:relative;isolation:isolate;max-width:none!important;min-height:100svh}
+.angel-figure{
+ position:fixed!important;inset:0!important;top:0!important;left:0!important;
+ width:100vw!important;height:100svh!important;max-width:none!important;
+ transform:none!important;z-index:0!important;pointer-events:none!important;
+ display:block!important;overflow:hidden;filter:none!important;
+ animation:scene-resonance 12s ease-in-out infinite!important;
+}
+.angel-figure img{
+ display:block!important;position:absolute!important;inset:0!important;
+ width:100%!important;height:100%!important;max-height:none!important;
+ object-fit:cover!important;object-position:center 30%!important;
+ border-radius:0!important;mask-image:none!important;-webkit-mask-image:none!important;
+ opacity:.88;filter:drop-shadow(0 0 24px rgba(255,226,190,.22));
+ animation:angel-resonance 12s ease-in-out infinite!important;
+}
+.hero-scene{
+ position:relative!important;z-index:1!important;
+ height:100svh!important;min-height:680px!important;
+ background:transparent!important;overflow:visible!important;
+}
+.hero-scene:before{background:linear-gradient(180deg,rgba(8,12,30,.06),rgba(8,12,30,.02) 48%,rgba(8,12,30,.58))!important;animation:none!important}
+.hero-scene .angel-figure{ /* the image itself is fixed above the full page */ }
+.hero-scene .sky-grain,.hero-scene .sun-core,.hero-scene .orbit{display:none!important}
+.hero-scene>*:not(.angel-figure){position:relative;z-index:2}
+.feed-content{
+ position:relative!important;z-index:2!important;
+ background:linear-gradient(180deg,rgba(8,12,30,.18),rgba(8,12,30,.52) 22%,rgba(8,12,30,.72))!important;
+}
+header,.celestial-topbar,.celestial-nav{position:relative;z-index:3!important}
+.welcome-strip,.chat-stage,.discovery-section,#chat,.input-area{
+ background-color:rgba(10,13,32,.34)!important;
+ backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+}
+@keyframes scene-resonance{
+ 0%,100%{filter:brightness(.96)}
+ 50%{filter:brightness(1.055)}
+}
+@keyframes angel-resonance{
+ 0%,100%{transform:scale(1);filter:drop-shadow(0 0 18px rgba(255,226,190,.18))}
+ 50%{transform:scale(1.025);filter:drop-shadow(0 0 42px rgba(255,226,190,.38))}
+}
+@media(prefers-reduced-motion:reduce){
+ .angel-figure,.angel-figure img{animation:none!important}
+}
+
 </style>
 </head>
 
