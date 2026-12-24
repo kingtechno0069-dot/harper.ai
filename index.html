@@ -611,9 +611,25 @@ function quickMessage(text) {
                 area.remove();
             }
             showToast("Message copied 💜");
-        } catch (error) {
-            showToast("Couldn't copy message");
-        }
+       } catch (error) {
+    try {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+
+        const copied = document.execCommand("copy");
+        area.remove();
+
+        showToast(
+            copied ? "Message copied 💜" : "Copy failed"
+        );
+    } catch (fallbackError) {
+        showToast("Copy failed");
+    }
+}
     }
 
     chat.addEventListener("pointerdown", function(e) {
