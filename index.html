@@ -151,7 +151,22 @@ header {
     overflow-wrap: anywhere;
     white-space: pre-wrap;
 }
-
+    
+.copy-toast {
+    position: fixed;
+    bottom: 90px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #32144f;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    z-index: 9999;
+    display: none;
+    border: 1px solid #dfb5ff;
+}
+    
 .user {
     background: linear-gradient(135deg,#773bb0,#49216f);
     border-color: #b77aff;
@@ -559,6 +574,87 @@ function quickMessage(text) {
     input.value = text;
     sendMessage();
 }
+    // WhatsApp-style long-press message copying
+(function enableLongPressCopy() {
+    let pressTimer;
+    let startX = 0;
+    let startY = 0;
+    let lastCopyTime = 0;
+
+    const toast = document.createElement("div");
+    toast.className = "copy-toast";
+    toast.textContent = "Message copied 💜";
+    document.body.appendChild(toast);
+
+    function showToast(message) {
+        toast.textContent = message;
+        toast.style.display = "block";
+        clearTimeout(toast.hideTimer);
+        toast.hideTimer = setTimeout(() => {
+            toast.style.display = "none";
+        }, 1800);
+    }
+
+    async function copyMessage(message) {
+        const text = message.innerText || message.textContent;
+        if (!text.trim()) return;
+
+        try {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(text);
+            } else {
+                const area = document.createElement("textarea");
+                area.value = text;
+                document.body.appendChild(area);
+                area.select();
+                document.execCommand("copy");
+                area.remove();
+            }
+            showToast("Message copied 💜");
+        } catch (error) {
+            showToast("Couldn't copy message");
+        }
+    }
+
+    chat.addEventListener("pointerdown", function(e) {
+        const message = e.target.closest(".message");
+        if (!message) return;
+
+        startX = e.clientX;
+        startY = e.clientY;
+        clearTimeout(pressTimer);
+
+        pressTimer = setTimeout(() => {
+            lastCopyTime = Date.now();
+            copyMessage(message);
+        }, 550);
+    });
+
+    chat.addEventListener("pointermove", function(e) {
+        if (
+            Math.abs(e.clientX - startX) > 12 ||
+            Math.abs(e.clientY - startY) > 12
+        ) {
+            clearTimeout(pressTimer);
+        }
+    });
+
+    ["pointerup", "pointercancel", "pointerleave"].forEach(event => {
+        chat.addEventListener(event, () => clearTimeout(pressTimer));
+    });
+
+    chat.addEventListener("contextmenu", function(e) {
+        const message = e.target.closest(".message");
+        if (!message) return;
+
+        e.preventDefault();
+
+        if (Date.now() - lastCopyTime > 1000) {
+            lastCopyTime = Date.now();
+            copyMessage(message);
+        }
+    });
+})();
 
 async function sendMessage() {
     const text = input.value.trim();
