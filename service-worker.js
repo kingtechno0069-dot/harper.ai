@@ -1,9 +1,10 @@
-const CACHE_NAME = "harper-shell-v1";
+const CACHE_NAME = "harper-shell-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./harper-icon.svg"
+  "./harper-icon.svg",
+  "./cloudscape.svg"
 ];
 
 self.addEventListener("install", event => {
