@@ -387,6 +387,79 @@ footer{text-align:center;color:#b6a9c3;font:9px Arial;letter-spacing:2px;padding
 body.sky-thinking:after{filter:hue-rotate(45deg) brightness(1.35)}body.sky-glow:after{filter:hue-rotate(-20deg) brightness(1.4)}
 @media(max-width:520px){.hero-scene{height:68svh;min-height:430px}.angel-figure{transform:translateX(-50%) scale(.9);top:17%}.hero-caption h1{font-size:42px}.feed-content{padding-left:13px;padding-right:13px}.universe-tile{min-height:120px;padding:10px 8px}.universe-tile strong{font-size:11px}.celestial-nav{margin-left:-13px;margin-right:-13px}}
 @media(prefers-reduced-motion:reduce){body:before,body:after,.angel-figure,.sun-core,.orbit{animation:none!important}}
+
+/* Seamless celestial layout: clouds and angel, no rainbow wash or heavy frames */
+html,body{
+  background:#07111d!important;
+  color:#f7f5f1;
+}
+body{
+  background:linear-gradient(180deg,rgba(4,12,23,.18),rgba(4,12,23,.42)),url("cloudscape.svg") center top/cover fixed!important;
+}
+body:before{
+  background:url("cloudscape.svg") center/cover no-repeat!important;
+  opacity:.82!important;
+  filter:none!important;
+}
+body:after{
+  background:linear-gradient(180deg,rgba(3,10,20,.08),rgba(3,10,20,.28))!important;
+  mix-blend-mode:normal!important;
+  opacity:1!important;
+  animation:none!important;
+}
+body.sky-thinking:after,body.sky-glow:after{
+  background:linear-gradient(180deg,rgba(3,10,20,.08),rgba(3,10,20,.28))!important;
+  filter:none!important;
+}
+.sun-core,.orbit,.sky-grain{display:none!important}
+.hero-scene{
+  background:linear-gradient(180deg,rgba(4,9,23,.04),rgba(4,9,23,.08) 58%,rgba(4,9,23,.22)),url("cloudscape.svg") center 42%/cover!important;
+  margin-bottom:0!important;
+}
+.feed-content{
+  background:transparent!important;
+  padding-top:4px!important;
+  margin-top:-1px!important;
+}
+.welcome-strip{
+  background:rgba(8,18,31,.24)!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+.chat-stage,.discovery-section{margin-top:18px!important}
+#chat{
+  background:rgba(5,15,27,.20)!important;
+  border:1px solid rgba(222,237,244,.10)!important;
+  box-shadow:none!important;
+}
+.input-area{
+  border:1px solid rgba(224,237,243,.16)!important;
+  background:rgba(5,15,27,.28)!important;
+  box-shadow:none!important;
+}
+input{
+  border:1px solid rgba(224,237,243,.14)!important;
+  background:rgba(3,12,22,.38)!important;
+  box-shadow:none!important;
+}
+.message{
+  border-color:rgba(222,237,244,.18)!important;
+  box-shadow:0 4px 16px rgba(0,0,0,.10)!important;
+}
+.panel,.login-panel,.universe-tile{
+  border-color:rgba(222,237,244,.14)!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.12)!important;
+}
+header.celestial-topbar{
+  border-bottom:1px solid rgba(222,237,244,.10)!important;
+  background:rgba(4,12,22,.30)!important;
+}
+.celestial-nav{
+  border-top:1px solid rgba(222,237,244,.10)!important;
+  background:rgba(4,12,22,.24)!important;
+  box-shadow:none!important;
+}
+
 </style>
 </head>
 
