@@ -5,6 +5,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10091c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="harper-icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Harper">
 <title>Harper AI 💜</title>
 
 <style>
@@ -755,6 +760,14 @@ input.addEventListener("keydown", function(event) {
 });
 
 restoreSession();
+
+// Register Harper's offline app shell. API requests remain online-only.
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+            .catch(error => console.error("Harper offline setup:", error));
+    });
+}
 </script>
 
 </body>
