@@ -681,6 +681,11 @@ header,.celestial-topbar,.celestial-nav{position:relative;z-index:3!important}
 @media screen and (max-width:520px) {
   header.celestial-topbar {height:54px!important;min-height:54px!important}
   #appContent {top:54px!important;height:calc(100svh - 54px)!important}
+
+/* SECURITY VISIBILITY FIX: never let layout CSS override the login gate. */
+#appContent[hidden] { display:none!important; }
+#appContent:not([hidden]) { display:block!important; }
+.login-container[hidden] { display:none!important; }
   .celestial-feed {grid-template-rows:clamp(104px,19svh,142px) minmax(0,1fr)!important}
   .feed-content {padding-left:10px!important;padding-right:10px!important}
   .section-heading h2 {font-size:17px!important}
