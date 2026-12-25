@@ -217,7 +217,6 @@ button {
     font-weight: bold;
     cursor: pointer;
 }
-
 button:active { transform: scale(0.96); }
 button:disabled { opacity: 0.5; cursor: not-allowed; }
 
@@ -437,8 +436,7 @@ body.sky-thinking:after,body.sky-glow:after{
   background:rgba(5,15,27,.28)!important;
   box-shadow:none!important;
 }
-input{
-  border:1px solid rgba(224,237,243,.14)!important;
+input{  border:1px solid rgba(224,237,243,.14)!important;
   background:rgba(3,12,22,.38)!important;
   box-shadow:none!important;
 }
@@ -596,7 +594,7 @@ header,.celestial-topbar,.celestial-nav{position:relative;z-index:3!important}
   }
   body:has(#appContent:not([hidden])):before {
     position:fixed!important; inset:0!important; z-index:-2!important;
-    background:url("./file_0000000087548211ac084fce4c566aed.png") center center/cover no-repeat!important;
+    background:url("./harper-wallpaper.svg") center center/cover no-repeat!important;
     opacity:1!important; filter:none!important; transform:none!important;
     animation:none!important;
   }
@@ -695,6 +693,16 @@ header,.celestial-topbar,.celestial-nav{position:relative;z-index:3!important}
   body:has(#appContent:not([hidden])):before {animation:none!important}
 }
 
+
+/* USER-SELECTED HARPER WALLPAPER */
+body:before {
+  background:url("./harper-wallpaper.svg") center center/cover no-repeat!important;
+  opacity:1!important;filter:none!important;transform:none!important;animation:none!important;
+}
+body:after {
+  background:linear-gradient(180deg,rgba(4,7,24,.08),rgba(4,7,24,.30) 58%,rgba(4,7,24,.56))!important;
+  opacity:1!important;mix-blend-mode:normal!important;animation:none!important;
+}
 </style>
 </head>
 
@@ -717,7 +725,6 @@ header,.celestial-topbar,.celestial-nav{position:relative;z-index:3!important}
             Harper is waiting for you.
             Enter your private password to continue.
         </p>
-
         <form id="loginForm">
             <input
                 id="passwordInput"
@@ -998,117 +1005,3 @@ function quickMessage(text) {
     });
 
     chat.addEventListener("contextmenu", function(e) {
-        const message = e.target.closest(".message");
-        if (!message) return;
-
-        e.preventDefault();
-
-        if (Date.now() - lastCopyTime > 1000) {
-            lastCopyTime = Date.now();
-            copyMessage(message);
-        }
-    });
-})();
-
-async function sendMessage() {
-    const text = input.value.trim();
-
-    if (!text || sendButton.disabled) return;
-
-    if (!accessToken) {
-        logout();
-        return;
-    }
-
-    addMessage(text, "user");
-    document.body.classList.add("sky-thinking");
-    document.body.classList.remove("sky-glow");
-    input.value = "";
-    sendButton.disabled = true;
-
-    const typing = document.createElement("div");
-    typing.className = "typing";
-    typing.textContent = "Harper is thinking... 💜";
-    chat.appendChild(typing);
-    chat.scrollTop = chat.scrollHeight;
-
-    try {
-        const response = await fetch(API_URL + "/chat", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": "Bearer " + accessToken
-            },
-            body: JSON.stringify({
-                messages: [
-                    {
-                        role: "user",
-                        content: text
-                    }
-                ]
-            })
-        });
-
-        const data = await response.json();
-
-        if (response.status === 401) {
-            clearSession();
-            typing.remove();
-            showLogin();
-            loginError.textContent =
-                "Your session expired. Please log in again.";
-            return;
-        }
-
-        if (!response.ok) {
-            throw new Error(data.error || "AI request failed.");
-        }
-
-        typing.remove();
-
-        addMessage(
-            data.response || "I'm here, sweetheart! 💜",
-            "assistant"
-        );
-        document.body.classList.remove("sky-thinking");
-        document.body.classList.add("sky-glow");
-        setTimeout(() => document.body.classList.remove("sky-glow"), 2600);
-
-    } catch (error) {
-        document.body.classList.remove("sky-thinking");
-        typing.remove();
-
-        addMessage(
-            "Oh sweetheart, I'm having trouble connecting to my AI brain. Please try again! 💜",
-            "assistant"
-        );
-
-        console.error(error);
-
-    } finally {
-        document.body.classList.remove("sky-thinking");
-        sendButton.disabled = false;
-        chat.scrollTop = chat.scrollHeight;
-        input.focus();
-    }
-}
-
-input.addEventListener("keydown", function(event) {
-    if (event.key === "Enter") {
-        sendMessage();
-    }
-});
-
-restoreSession();
-
-// Register Harper's offline app shell. API requests remain online-only.
-if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./service-worker.js")
-            .catch(error => console.error("Harper offline setup:", error));
-    });
-}
-</script>
-
-</body>
-</html>
