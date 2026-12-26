@@ -756,6 +756,29 @@ header,.celestial-topbar,.celestial-nav{position:relative;z-index:3!important}
   }
 }
 
+
+/* CHAT WINDOW GLASS TRANSPARENCY — keep celestial video visible through conversation area */
+@media screen {
+  body:has(#appContent:not([hidden])) .chat-stage {
+    background:transparent!important;
+    background-color:transparent!important;
+    backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important;
+  }
+  body:has(#appContent:not([hidden])) #chat {
+    background:rgba(5,12,29,.075)!important;
+    background-color:rgba(5,12,29,.075)!important;
+    border:1px solid rgba(226,225,245,.16)!important;
+    box-shadow:none!important;
+    backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important;
+  }
+  body:has(#appContent:not([hidden])) .feed-content {
+    background:transparent!important;
+    background-color:transparent!important;
+  }
+}
+
 </style>
 </head>
 
