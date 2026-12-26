@@ -693,6 +693,69 @@ header,.celestial-topbar,.celestial-nav{position:relative;z-index:3!important}
   body:has(#appContent:not([hidden])):before {animation:none!important}
 }
 
+
+/* FINAL MAIN-CHAT VIDEO THEME FIX — login screen is intentionally excluded */
+@media screen {
+  body:has(#appContent:not([hidden])) #appContent {
+    z-index:1!important;
+    background:transparent!important;
+  }
+  body:has(#appContent:not([hidden])) .celestial-feed {
+    position:relative!important;
+    isolation:isolate!important;
+    background:transparent!important;
+  }
+  body:has(#appContent:not([hidden])) .hero-scene {
+    position:static!important;
+    overflow:visible!important;
+    background:transparent!important;
+  }
+  body:has(#appContent:not([hidden])) .angel-backdrop {
+    position:fixed!important;
+    inset:54px 0 0 0!important;
+    z-index:0!important;
+    display:block!important;
+    overflow:hidden!important;
+    pointer-events:none!important;
+  }
+  body:has(#appContent:not([hidden])) .angel-backdrop video {
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    object-fit:cover!important;
+    object-position:center 38%!important;
+    transform:none!important;
+    filter:brightness(.72) saturate(1.04)!important;
+    opacity:1!important;
+  }
+  body:has(#appContent:not([hidden])) .angel-backdrop:after {
+    content:""!important;
+    position:absolute!important;
+    inset:0!important;
+    background:linear-gradient(180deg,rgba(5,10,25,.22),rgba(5,10,25,.38) 48%,rgba(5,10,25,.70))!important;
+    pointer-events:none!important;
+  }
+  body:has(#appContent:not([hidden])) .hero-scene .angel-figure {
+    display:none!important;
+  }
+  body:has(#appContent:not([hidden])) .hero-caption,
+  body:has(#appContent:not([hidden])) .feed-content {
+    position:relative!important;
+    z-index:2!important;
+    background:transparent!important;
+  }
+  body:has(#appContent:not([hidden])) #chat {
+    background:rgba(5,12,29,.24)!important;
+    backdrop-filter:blur(5px)!important;
+    -webkit-backdrop-filter:blur(5px)!important;
+  }
+  body:has(#appContent:not([hidden])) .input-area {
+    background:rgba(5,12,29,.48)!important;
+    backdrop-filter:blur(12px)!important;
+    -webkit-backdrop-filter:blur(12px)!important;
+  }
+}
+
 </style>
 </head>
 
