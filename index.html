@@ -802,7 +802,7 @@ header,.celestial-topbar,.celestial-nav{position:relative;z-index:3!important}
 }
 
 
-.input-area .archive-trigger{flex:0 0 40px!important;width:40px!important;height:40px!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;color:#ffe2ac!important;font:28px Georgia!important;display:grid;place-items:center}
+.input-area .archive-trigger{position:relative;z-index:10;pointer-events:auto;touch-action:manipulation;flex:0 0 48px!important;width:48px!important;min-width:48px!important;height:48px!important;padding:0!important;border:1px solid rgba(255,226,188,.38)!important;border-radius:50%!important;background:rgba(8,15,31,.72)!important;box-shadow:0 0 14px rgba(255,220,164,.12)!important;color:#ffe2ac!important;font:30px Georgia!important;display:grid;place-items:center;cursor:pointer}
 .archive-overlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:flex-end;justify-content:center;padding:16px;background:rgba(2,7,18,.72);backdrop-filter:blur(12px)}
 .archive-overlay[hidden]{display:none!important}.archive-panel{width:min(100%,620px);max-height:82svh;display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(255,224,179,.28);border-radius:25px;background:linear-gradient(155deg,rgba(23,29,52,.98),rgba(8,15,31,.98));box-shadow:0 22px 80px #0008;color:#fff4e3}
 .archive-header{display:flex;align-items:center;justify-content:space-between;padding:20px}.archive-header small{font:9px Arial;letter-spacing:2px;color:#e8c99b}.archive-header h2{margin:5px 0 0;font:23px Georgia}.archive-close{width:38px;height:38px;border-radius:50%;background:#ffffff12;color:white;font-size:24px}
@@ -876,7 +876,7 @@ header,.celestial-topbar,.celestial-nav{position:relative;z-index:3!important}
         <button onclick="quickMessage('Harper, please pray with me for peace and protection. Use a gentle Scripture-inspired Christian prayer.')">✧ Pray with me</button>
         <button onclick="quickMessage('What can you do?')">✧ Explore my abilities</button>
       </div>
-      <div class="input-area"><button class="composer-star archive-trigger" type="button" onclick="openArchive()" aria-label="Open conversation archive">✧</button><input id="userInput" type="text" placeholder="Send a thought into the heavens..." autocomplete="off"><button id="sendButton" onclick="sendMessage()" aria-label="Send message">➤</button></div>
+      <div class="input-area"><button id="archiveButton" class="composer-star archive-trigger" type="button" aria-label="Open conversation archive" title="Conversation archive">✧</button><input id="userInput" type="text" placeholder="Send a thought into the heavens..." autocomplete="off"><button id="sendButton" onclick="sendMessage()" aria-label="Send message">➤</button></div>
     </section>
     <section class="discovery-section" id="quickTools"><div class="section-heading"><div><small>YOUR UNIVERSE</small><h2>Explore the beyond.</h2></div></div>
       <div class="universe-grid">
@@ -1169,7 +1169,13 @@ function renderArchive(items){
  });
 }
 async function loadArchive(){archiveList.textContent="Loading your conversations... 💜";try{const d=await archiveRequest("/conversations",{action:"list"});archiveCache=d.conversations||[];filterArchive();}catch(e){archiveList.textContent=e.message;}}
-function openArchive(){if(!accessToken)return logout();archiveOverlay.hidden=false;archiveSearch.value="";loadArchive();}
+function openArchive(){
+ if(!accessToken){showLogin();return;}
+ archiveOverlay.hidden=false;
+ archiveSearch.value="";
+ archiveList.innerHTML='<p class="archive-empty">Opening your private archive... 💜</p>';
+ loadArchive();
+}
 function closeArchive(){archiveOverlay.hidden=true;}
 async function loadArchivedConversation(id){
  try{const d=await archiveRequest("/conversation",{action:"get",id});currentConversationId=id;sessionStorage.setItem("harperActiveConversation",id);currentMessages=(d.messages||[]).map(m=>({role:m.role,content:m.content}));chat.innerHTML="";currentMessages.forEach(m=>addMessage(m.content,m.role));closeArchive();document.getElementById("chat").scrollIntoView({behavior:"smooth",block:"center"});}
@@ -1181,6 +1187,14 @@ async function deleteArchivedConversation(id,title){
  catch(e){archiveList.textContent=e.message;}
 }
 function startNewConversation(){currentConversationId=null;currentMessages=[];sessionStorage.removeItem("harperActiveConversation");chat.innerHTML="";addMessage("Hiii sweetheart! ✨ I'm Harper. I Am Here For You 🤍. What shall we discover today?","assistant");closeArchive();input.focus();}
+const archiveButton=document.getElementById("archiveButton");
+if(archiveButton){
+ archiveButton.addEventListener("click",function(event){
+  event.preventDefault();
+  event.stopPropagation();
+  openArchive();
+ });
+}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!archiveOverlay.hidden)closeArchive();});
 
 async function sendMessage() {
